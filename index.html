@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no"
+    />
+    <title>حب أبدي | إلى حبيبتي</title>
+    <!-- Google Fonts: Cairo (Arabic Modern) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Cairo", sans-serif;
+        background: #0c0310;
+        overflow-x: hidden;
+        color: #ffeef5;
+        scroll-behavior: smooth;
+      }
+
+      /* --- custom scrollbar (premium) --- */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1f102b;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #ff66aa;
+        border-radius: 10px;
+      }
+
+      /* --- loading screen (cinematic intro) --- */
+      .loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, #2e0b2e, #0a001a);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 20px;
+        transition:
+          opacity 1.2s ease,
+          visibility 0.3s;
+        backdrop-filter: blur(5px);
+      }
+      .loader.hide {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .loader h2 {
+        font-size: 1.8rem;
+        background: linear-gradient(135deg, #ffb7d2, #ff6a9e);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: pulseGlow 1.4s infinite;
+      }
+      @keyframes pulseGlow {
+        0% {
+          opacity: 0.5;
+          text-shadow: 0 0 0px #ff99cc;
+        }
+        100% {
+          opacity: 1;
+          text-shadow: 0 0 12px #ff66aa;
+        }
+      }
+      .loader .heart-loader {
+        font-size: 4rem;
+        animation: heartBeat 1s infinite;
+      }
+
+      /* --- animated gradient background (dreamy) --- */
+      .animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at 20% 30%,
+          #2c0f2f,
+          #10051a,
+          #04000c
+        );
+        z-index: -2;
+      }
+      .animated-bg::after {
+        content: "";
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 80, 140, 0.15) 0%,
+          rgba(180, 60, 200, 0.05) 70%
+        );
+        animation: slowDrift 22s infinite alternate;
+      }
+      @keyframes slowDrift {
+        0% {
+          transform: translate(0%, 0%);
+        }
+        100% {
+          transform: translate(-10%, -12%);
+        }
+      }
+
+      /* --- floating particles (stars+sparkles+hearts) --- */
+      .particle-field {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .particle {
+        position: absolute;
+        opacity: 0.6;
+        animation: floatRandom 9s linear infinite;
+      }
+      @keyframes floatRandom {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.7;
+        }
+        90% {
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(-20vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* --- main container (glass + spacing) --- */
+      .container {
+        position: relative;
+        z-index: 10;
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem 5rem;
+      }
+
+      /* glassmorphism cards & sections */
+      .glass-card,
+      .reason-card,
+      .memory-card,
+      .quote-slide,
+      .love-letter-card,
+      .hidden-message-area,
+      .surprise-box {
+        background: rgba(25, 12, 35, 0.55);
+        backdrop-filter: blur(12px);
+        border-radius: 2rem;
+        border: 1px solid rgba(255, 180, 210, 0.25);
+        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s;
+      }
+
+      .glass-card:hover,
+      .reason-card:hover,
+      .memory-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 28px 40px -12px rgba(255, 80, 140, 0.3);
+        border-color: rgba(255, 150, 200, 0.5);
+      }
+
+      section {
+        margin: 5rem 0;
+      }
+      .section-title {
+        font-size: 2rem;
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 2rem;
+        background: linear-gradient(120deg, #ffc0e0, #ff8bb7);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        display: inline-block;
+        width: 100%;
+      }
+
+      /* hero section */
+      .hero {
+        text-align: center;
+        padding: 3rem 1rem;
+      }
+      .beating-heart {
+        font-size: 5rem;
+        animation: heartBeat 1.2s infinite ease;
+        display: inline-block;
+        filter: drop-shadow(0 0 18px #ff4780);
+      }
+      @keyframes heartBeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+      }
+      .hero h1 {
+        font-size: 2.6rem;
+        font-weight: 800;
+        margin: 1rem 0;
+        background: linear-gradient(135deg, #ffd9ee, #ff98c1);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero p {
+        font-size: 1.2rem;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 60px;
+        padding: 0.6rem 1.5rem;
+        display: inline-block;
+      }
+      .typing-text {
+        font-size: 1.3rem;
+        font-weight: 500;
+        margin-top: 1.2rem;
+        min-height: 90px;
+        border-right: 3px solid #ff85b3;
+      }
+
+      /* love letter */
+      .love-letter-card {
+        padding: 2rem;
+        text-align: center;
+        font-size: 1.1rem;
+        line-height: 1.8;
+      }
+
+      /* memories timeline (grid) */
+      .memories-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        justify-content: center;
+      }
+      .memory-card {
+        width: 180px;
+        padding: 1.2rem;
+        text-align: center;
+        cursor: pointer;
+      }
+      .memory-card i {
+        font-size: 2.6rem;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+      .memory-card span {
+        font-weight: 600;
+      }
+
+      /* reasons cards */
+      .reasons-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.8rem;
+      }
+      .reason-card {
+        padding: 1.5rem;
+        text-align: center;
+      }
+      .reason-card .emoji-big {
+        font-size: 2.5rem;
+      }
+
+      /* quotes slider */
+      .quotes-slider-container {
+        position: relative;
+        overflow: hidden;
+        border-radius: 2rem;
+        background: rgba(0, 0, 0, 0.2);
+        padding: 2rem;
+      }
+      .quotes-track {
+        display: flex;
+        transition: transform 0.5s ease;
+      }
+      .quote-slide {
+        min-width: 100%;
+        padding: 1rem;
+        text-align: center;
+        font-size: 1.3rem;
+        font-weight: 500;
+      }
+      .slider-dots {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 1rem;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ffb2cf;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .dot.active {
+        background: #ff4080;
+        width: 26px;
+        border-radius: 6px;
+      }
+
+      /* hidden message */
+      .hidden-message-area {
+        padding: 2rem;
+        text-align: center;
+        cursor: pointer;
+      }
+      .hidden-content {
+        display: none;
+        font-size: 1.2rem;
+        padding-top: 1rem;
+      }
+      .hidden-content.show {
+        display: block;
+        animation: fadeUp 0.5s;
+      }
+
+      /* interactive surprise & cinematic section */
+      .surprise-box {
+        padding: 2rem;
+        text-align: center;
+      }
+      .love-meter {
+        background: #2a1a33;
+        border-radius: 30px;
+        height: 14px;
+        width: 100%;
+        margin: 1rem auto;
+        overflow: hidden;
+      }
+      .meter-fill {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #ff6699, #ffb3d9);
+        border-radius: 30px;
+        transition: width 1.5s ease;
+      }
+      .countdown-timer {
+        font-size: 1.4rem;
+        font-weight: bold;
+        background: rgba(0, 0, 0, 0.5);
+        border-radius: 40px;
+        padding: 0.4rem 1rem;
+      }
+      .btn-premium {
+        background: linear-gradient(95deg, #ff3b6f, #b81254);
+        border: none;
+        padding: 12px 28px;
+        font-family: "Cairo", sans-serif;
+        font-weight: bold;
+        font-size: 1.1rem;
+        border-radius: 50px;
+        color: white;
+        cursor: pointer;
+        margin: 0.8rem;
+        transition: 0.2s;
+        box-shadow: 0 5px 15px rgba(255, 40, 100, 0.5);
+      }
+      .btn-premium:hover {
+        transform: scale(1.03);
+        background: linear-gradient(95deg, #ff5a85, #d41f6a);
+      }
+
+      /* music toggle */
+      .music-float {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(12px);
+        padding: 0.6rem 1.2rem;
+        border-radius: 40px;
+        display: flex;
+        gap: 12px;
+        z-index: 999;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 200, 0.3);
+      }
+
+      /* responsive */
+      @media (max-width: 680px) {
+        .container {
+          padding: 0.8rem;
+        }
+        .hero h1 {
+          font-size: 1.9rem;
+        }
+        .section-title {
+          font-size: 1.6rem;
+        }
+        .memory-card {
+          width: 140px;
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .firework-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 999;
+      }
+      .cinematic-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, #ff5e8e, #7a1f4b);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.6s;
+        backdrop-filter: blur(15px);
+        flex-direction: column;
+      }
+      .cinematic-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+      .cursor-glow {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ff99cc, transparent);
+        position: fixed;
+        pointer-events: none;
+        z-index: 10001;
+        filter: blur(6px);
+        transition: transform 0.08s;
+      }
+      footer {
+        text-align: center;
+        margin-top: 3rem;
+        opacity: 0.7;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loader" id="loader">
+      <div class="heart-loader">❤️</div>
+      <h2>حبيبتي ... جاري تحضير عالم من الحب 💫</h2>
+    </div>
+
+    <div class="animated-bg"></div>
+    <div class="particle-field" id="particleField"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <div class="container">
+      <!-- Hero Romantic Section -->
+      <section class="hero">
+        <div class="beating-heart">❤️</div>
+        <h1>إلى نبض قلبي وروحي الجميلة</h1>
+        <p>كل يوم معكِ هو قصة حب خالدة</p>
+        <div class="typing-text" id="typingHero"></div>
+      </section>
+
+      <!-- Love Letter Section -->
+      <section>
+        <h2 class="section-title">✉️ رسالة حب من القلب ✉️</h2>
+        <div class="love-letter-card">
+          <p>
+            حبيبتي الغالية، عندما أتأمل عينيكِ أجد الكون بأسره. أنتِ القوة التي
+            تمنحني الأمل، والدفء في ليالي الشتاء. لو كان بإمكاني أن أهديكِ القمر
+            لفعلت، لكني أهديكِ قلبي كله. أنتِ لستِ وحدكِ أبدًا، فأنا هنا لأحميكِ
+            وأحبكِ بكل ما أملك. ابتسامتكِ تجعل حياتي مثالية. أحبكِ حباً لا توصف
+            كلماته. 💖
+          </p>
+        </div>
+      </section>
+
+      <!-- Cute Memories / Timeline Section -->
+      <section>
+        <h2 class="section-title">📸 أجمل ذكرياتنا 📸</h2>
+        <div class="memories-grid" id="memoriesGrid">
+          <div class="memory-card" data-mem="قهوة الصباح">
+            <i>☕</i><span>صباح الحب</span>
+          </div>
+          <div class="memory-card" data-mem="غروب معاً">
+            <i>🌅</i><span>غروب رومانسي</span>
+          </div>
+          <div class="memory-card" data-mem="ضحكتك">
+            <i>😊</i><span>ابتسامتي اليوم</span>
+          </div>
+          <div class="memory-card" data-mem="احتضان">
+            <i>🤗</i><span>دفء الأحضان</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reasons Why I Love You Cards -->
+      <section>
+        <h2 class="section-title">🌹 لماذا أحبكِ؟ (أكثر من ألف سبب) 🌹</h2>
+        <div class="reasons-grid">
+          <div class="reason-card">
+            <div class="emoji-big">🌟</div>
+            <h3>لأنكِ نوري</h3>
+            <p>تنيرين حياتي وتجعلين كل شيء مميزًا</p>
+          </div>
+          <div class="reason-card">
+            <div class="emoji-big">💪</div>
+            <h3>قوتكِ تلهمني</h3>
+            <p>أنتِ أقوى امرأة أعرفها، صامدة وجميلة</p>
+          </div>
+          <div class="reason-card">
+            <div class="emoji-big">💖</div>
+            <h3>قلبكِ الكبير</h3>
+            <p>حنون، رقيق، يملأ الدنيا حباً</p>
+          </div>
+          <div class="reason-card">
+            <div class="emoji-big">✨</div>
+            <h3>سحركِ الفريد</h3>
+            <p>لا مثيل لكِ، أنتِ معجزة</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Romantic Quotes Slider -->
+      <section>
+        <h2 class="section-title">💬 كلمات تعانق الروح 💬</h2>
+        <div class="quotes-slider-container">
+          <div class="quotes-track" id="quotesTrack">
+            <div class="quote-slide">
+              ✨ "أنتِ مصدر إلهامي وسعادتي، وجودكِ يغير كل شيء للأفضل." ✨
+            </div>
+            <div class="quote-slide">
+              💫 "عندما أرى وجهكِ، أتذكر أن المعجزات حقيقية." 💫
+            </div>
+            <div class="quote-slide">
+              🌙 "حبي لكِ لا يشبه أي حب، هو خرافة جميلة تعيش داخلي." 🌙
+            </div>
+            <div class="quote-slide">
+              🌸 "في عينيكِ أجد السلام، وفي قلبكِ بيتي الدافئ." 🌸
+            </div>
+          </div>
+          <div class="slider-dots" id="sliderDots"></div>
+        </div>
+      </section>
+
+      <!-- Emotional Hidden Message Section (click to reveal) -->
+      <section>
+        <h2 class="section-title">🤍 رسالة مخفية لكِ فقط 🤍</h2>
+        <div class="hidden-message-area" id="hiddenMsgBtn">
+          <p>🔮 اضغطي هنا لقراءة كلمات من القلب 🔮</p>
+          <div id="hiddenRevealContent" class="hidden-content">
+            حبيبتي الجميلة، أريدكِ أن تعلمي أنكِ لستِ وحدكِ أبدًا، مهما شعرتِ
+            بالضيق أو التعب، أنا هنا بجانبكِ. أنتِ قوية جدًا لدرجة أنكِ لا
+            تدركينها. ثقتي بكِ لا حدود لها. أنتِ جوهرة ثمينة، ووجودكِ في حياتي
+            هو أعظم هدية. أحبكِ اليوم وغدًا وإلى الأبد. ❤️
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Surprise + Open when sad + Love meter + Countdown -->
+      <section>
+        <div class="surprise-box">
+          <h3>🎁 مفاجأة تفاعلية 🎁</h3>
+          <div class="love-meter">
+            <div class="meter-fill" id="loveMeterFill"></div>
+          </div>
+          <p id="lovePercent">نسبة حبي لكِ: 0%</p>
+          <button class="btn-premium" id="sadButton">
+            💜 افتحي عندما تكونين حزينة 💜
+          </button>
+          <button class="btn-premium" id="fireworkBtn">
+            ✨ طلّة فرح و ألعاب نارية ✨
+          </button>
+          <div class="countdown-timer" id="countdownDisplay">
+            ❤️ كل يوم بحبك أكتر ❤️
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Cinematic Ending Section -->
+      <section>
+        <div class="surprise-box">
+          <h3>🎬 الخاتمة السينمائية 🎬</h3>
+          <button class="btn-premium" id="cinematicBtn">
+            🌹 اضغطي للمشهد الأخير 🌹
+          </button>
+        </div>
+      </section>
+
+      <footer>💕 للأبد معًا، أنتِ حلمي الذي تحقق 💕</footer>
+    </div>
+
+    <!-- music player -->
+    <div class="music-float" id="musicToggle">
+      <span>🎵</span> <span id="musicStatus">تشغيل الموسيقى</span>
+    </div>
+    <audio id="bgAudio" loop preload="auto">
+      <source
+        src="https://cdn.pixabay.com/download/audio/2022/02/22/audio_dd1f98d5e2.mp3?filename=romantic-piano-131635.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <div id="cinematicOverlay" class="cinematic-overlay">
+      <div style="font-size: 3rem">❤️ أنتِ نهاية القصة المثالية ❤️</div>
+      <p style="margin-top: 1rem">أحبكِ للأبد، يا عمري كله</p>
+    </div>
+    <canvas
+      id="confettiCanvas"
+      class="firework-canvas"
+      style="display: none"
+    ></canvas>
+
+    <script>
+      (function () {
+        // --- Loader hide after cinematic intro effect
+        const loader = document.getElementById("loader");
+        setTimeout(() => loader.classList.add("hide"), 2100);
+
+        // --- particles (stars, hearts, sparkles)
+        const particleField = document.getElementById("particleField");
+        function createParticle() {
+          const types = ["❤️", "💖", "✨", "⭐", "💕", "🌸", "🌟", "💗"];
+          const p = document.createElement("div");
+          p.className = "particle";
+          p.innerHTML = types[Math.floor(Math.random() * types.length)];
+          let size = Math.random() * 20 + 12;
+          p.style.fontSize = size + "px";
+          p.style.left = Math.random() * 100 + "%";
+          p.style.animationDuration = Math.random() * 8 + 5 + "s";
+          p.style.animationDelay = Math.random() * 4 + "s";
+          p.style.opacity = Math.random() * 0.7 + 0.3;
+          particleField.appendChild(p);
+          setTimeout(() => p.remove(), 10000);
+        }
+        setInterval(createParticle, 380);
+        for (let i = 0; i < 40; i++) setTimeout(createParticle, i * 130);
+
+        // typing text hero
+        const heroText = "أنتِ أجمل ما في دنيتي... كل لحظة معكِ تشبه الحلم ❤️";
+        let idx = 0;
+        function typeHero() {
+          let el = document.getElementById("typingHero");
+          if (idx < heroText.length) {
+            el.innerHTML += heroText.charAt(idx);
+            idx++;
+            setTimeout(typeHero, 55);
+          }
+        }
+        typeHero();
+
+        // Memories popup messages
+        document.querySelectorAll(".memory-card").forEach((card) => {
+          card.addEventListener("click", (e) => {
+            let msg = card.getAttribute("data-mem") || "ذكرى جميلة";
+            showFloatingMsg(`💞 أتذكر ${msg}، كان أجمل يوم 💞`);
+            burstMiniHearts(e.clientX, e.clientY);
+          });
+        });
+
+        // floating message
+        function showFloatingMsg(text) {
+          let div = document.createElement("div");
+          div.innerText = text;
+          div.style.position = "fixed";
+          div.style.bottom = "30%";
+          div.style.left = "50%";
+          div.style.transform = "translateX(-50%)";
+          div.style.backgroundColor = "#ff3570";
+          div.style.color = "white";
+          div.style.padding = "12px 24px";
+          div.style.borderRadius = "60px";
+          div.style.fontWeight = "bold";
+          div.style.zIndex = "9999";
+          div.style.backdropFilter = "blur(8px)";
+          div.style.animation = "fadeUp 0.3s, fadeOut 2s forwards";
+          document.body.appendChild(div);
+          setTimeout(() => div.remove(), 2200);
+        }
+        const styleSheet = document.createElement("style");
+        styleSheet.textContent = `@keyframes fadeOut { 0% { opacity:1; } 100% { opacity:0; visibility:hidden; } }`;
+        document.head.appendChild(styleSheet);
+
+        // burst mini hearts effect
+        function burstMiniHearts(x, y) {
+          for (let i = 0; i < 20; i++) {
+            let heart = document.createElement("div");
+            heart.innerHTML = "❤️";
+            heart.style.position = "fixed";
+            heart.style.left =
+              (x || window.innerWidth / 2) + (Math.random() - 0.5) * 60 + "px";
+            heart.style.top =
+              (y || window.innerHeight / 2) + (Math.random() - 0.5) * 60 + "px";
+            heart.style.fontSize = Math.random() * 24 + 12 + "px";
+            heart.style.pointerEvents = "none";
+            heart.style.transition = "all 0.8s ease-out";
+            heart.style.opacity = "1";
+            heart.style.zIndex = "9999";
+            document.body.appendChild(heart);
+            setTimeout(() => {
+              heart.style.transform = `translateY(-${Math.random() * 150 + 50}px) rotate(${Math.random() * 60}deg)`;
+              heart.style.opacity = "0";
+            }, 10);
+            setTimeout(() => heart.remove(), 900);
+          }
+        }
+
+        // quotes slider
+        const track = document.getElementById("quotesTrack");
+        const slides = document.querySelectorAll(".quote-slide");
+        const dotsContainer = document.getElementById("sliderDots");
+        let currentSlide = 0;
+        slides.forEach((_, i) => {
+          let dot = document.createElement("div");
+          dot.classList.add("dot");
+          if (i === 0) dot.classList.add("active");
+          dot.addEventListener("click", () => goToSlide(i));
+          dotsContainer.appendChild(dot);
+        });
+        function goToSlide(index) {
+          currentSlide = index;
+          track.style.transform = `translateX(-${currentSlide * 100}%)`;
+          document.querySelectorAll(".dot").forEach((d, i) => {
+            d.classList.toggle("active", i === currentSlide);
+          });
+        }
+        setInterval(() => {
+          goToSlide((currentSlide + 1) % slides.length);
+        }, 5000);
+
+        // hidden message reveal
+        const hiddenBtn = document.getElementById("hiddenMsgBtn");
+        const hiddenContentDiv = document.getElementById("hiddenRevealContent");
+        hiddenBtn.addEventListener("click", (e) => {
+          hiddenContentDiv.classList.toggle("show");
+          if (hiddenContentDiv.classList.contains("show")) {
+            burstMiniHearts(e.clientX, e.clientY);
+          }
+        });
+
+        // love meter animate
+        const meterFill = document.getElementById("loveMeterFill");
+        const lovePercentSpan = document.getElementById("lovePercent");
+        let percent = 0;
+        function animateMeter() {
+          if (percent < 100) {
+            percent += 1.5;
+            meterFill.style.width = percent + "%";
+            lovePercentSpan.innerText = `نسبة حبي لكِ: ${Math.floor(percent)}%`;
+            setTimeout(animateMeter, 35);
+          } else {
+            lovePercentSpan.innerText = `نسبة حبي لكِ: 💯% لا نهائي 💯`;
+          }
+        }
+        animateMeter();
+
+        // countdown days since a special date
+        const startDate = new Date(2025, 0, 20);
+        function updateCounter() {
+          const today = new Date();
+          const diff = Math.floor((today - startDate) / (1000 * 3600 * 24));
+          document.getElementById("countdownDisplay").innerHTML =
+            `❤️ كل يوم بحبك أكتر ❤️ — اليوم رقم ${diff > 0 ? diff : 1} من الحب الأبدي`;
+        }
+        updateCounter();
+
+        // "Open when sad" interactive button
+        document.getElementById("sadButton").addEventListener("click", () => {
+          showFloatingMsg(
+            "🌹 حبيبتي، تذكري: أنتِ أقوى من أي حزن، أنا بجانبكِ دائمًا. الدنيا أجمل لأنكِ فيها. ابتسمي يا نور عيني 🌹",
+          );
+          burstMiniHearts(window.innerWidth / 2, window.innerHeight / 2);
+        });
+
+        // Fireworks + confetti effect (canvas)
+        const canvas = document.getElementById("confettiCanvas");
+        const ctx = canvas.getContext("2d");
+        let fireworkActive = false;
+        function resizeCanvas() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeCanvas);
+        function startFireworks() {
+          canvas.style.display = "block";
+          resizeCanvas();
+          let particles = [];
+          for (let i = 0; i < 150; i++) {
+            particles.push({
+              x: canvas.width / 2,
+              y: canvas.height / 2,
+              vx: (Math.random() - 0.5) * 12,
+              vy: (Math.random() - 0.5) * 12 - 6,
+              size: Math.random() * 5 + 3,
+              color: `hsl(${Math.random() * 360}, 80%, 65%)`,
+              life: 1,
+            });
+          }
+          function animateFire() {
+            if (!fireworkActive && particles.length === 0) {
+              canvas.style.display = "none";
+              return;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let newParticles = [];
+            for (let p of particles) {
+              p.x += p.vx;
+              p.y += p.vy;
+              p.vy += 0.2;
+              p.life -= 0.02;
+              if (p.life > 0 && p.y < canvas.height + 100) {
+                ctx.globalAlpha = p.life;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                newParticles.push(p);
+              }
+            }
+            particles = newParticles;
+            if (particles.length) requestAnimationFrame(animateFire);
+            else canvas.style.display = "none";
+          }
+          fireworkActive = true;
+          animateFire();
+          setTimeout(() => {
+            fireworkActive = false;
+          }, 2000);
+          burstMiniHearts(canvas.width / 2, canvas.height / 2);
+        }
+        document.getElementById("fireworkBtn").addEventListener("click", () => {
+          startFireworks();
+          showFloatingMsg("🎇 يااااه! أنتِ تستحقين كل الفرح في العالم 🎇");
+        });
+
+        // Cinematic ending overlay
+        const cinematicBtn = document.getElementById("cinematicBtn");
+        const cinematicOverlay = document.getElementById("cinematicOverlay");
+        cinematicBtn.addEventListener("click", () => {
+          cinematicOverlay.classList.add("active");
+          for (let i = 0; i < 180; i++) {
+            // hearts explosion full screen
+            let h = document.createElement("div");
+            h.innerHTML = "❤️";
+            h.style.position = "fixed";
+            h.style.left = Math.random() * 100 + "%";
+            h.style.top = Math.random() * 100 + "%";
+            h.style.fontSize = Math.random() * 30 + 16 + "px";
+            h.style.zIndex = "10002";
+            h.style.pointerEvents = "none";
+            h.style.animation = "floatRandom 1.2s ease-out forwards";
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 1400);
+          }
+          setTimeout(() => cinematicOverlay.classList.remove("active"), 3500);
+        });
+
+        // music player
+        const audio = document.getElementById("bgAudio");
+        const musicToggle = document.getElementById("musicToggle");
+        const musicStatusSpan = document.getElementById("musicStatus");
+        let musicPlaying = false;
+        musicToggle.addEventListener("click", () => {
+          if (!musicPlaying) {
+            audio
+              .play()
+              .then(() => {
+                musicPlaying = true;
+                musicStatusSpan.innerText = "إيقاف الموسيقى";
+              })
+              .catch(() => {
+                musicStatusSpan.innerText = "تفاعل لتشغيل";
+              });
+          } else {
+            audio.pause();
+            musicPlaying = false;
+            musicStatusSpan.innerText = "تشغيل الموسيقى";
+          }
+        });
+        // first interaction unlock
+        function unlockAudio() {
+          if (!musicPlaying) audio.play().catch(() => {});
+          document.removeEventListener("click", unlockAudio);
+        }
+        document.addEventListener("click", unlockAudio);
+
+        // smooth cursor glow
+        const cursor = document.getElementById("cursorGlow");
+        document.addEventListener("mousemove", (e) => {
+          cursor.style.transform = `translate(${e.clientX - 20}px, ${e.clientY - 20}px)`;
+        });
+        document.addEventListener("touchmove", (e) => {
+          if (e.touches[0])
+            cursor.style.transform = `translate(${e.touches[0].clientX - 20}px, ${e.touches[0].clientY - 20}px)`;
+        });
+
+        // scroll reveal animation
+        const sections = document.querySelectorAll(
+          "section, .surprise-box, .love-letter-card",
+        );
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) entry.target.style.opacity = "1";
+              entry.target.style.transform = "translateY(0)";
+            });
+          },
+          { threshold: 0.1 },
+        );
+        sections.forEach((sec) => {
+          sec.style.opacity = "0";
+          sec.style.transform = "translateY(20px)";
+          sec.style.transition = "all 0.6s ease";
+          observer.observe(sec);
+        });
+      })();
+    </script>
+  </body>
+</html>
